@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockchain-ledger-from-scratch"
+version = "1.0.0"
+description = "Blockchain ledger from scratch in pure stdlib Python: SHA-256 hash-chained blocks, Merkle trees with inclusion proofs, proof-of-work mining with adjustable difficulty, full-chain validation that pinpoints the first invalid block, tamper and fork-choice demos, SVG chain diagram and JSON export. Fully offline, deterministic, no keys, no network, no real funds."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+ledger = "ledger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
